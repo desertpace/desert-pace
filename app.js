@@ -15,6 +15,7 @@ const TYPES = [
   { id: 'run', label: 'Road run' },
   { id: 'trail', label: 'Trail run' },
   { id: 'ride', label: 'Ride' },
+  { id: 'swim', label: 'Swim' },
   { id: 'hike', label: 'Hike' },
   { id: 'fitness', label: 'Gym & classes' },
   { id: 'mind', label: 'Yoga & mobility' },

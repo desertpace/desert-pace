@@ -16,6 +16,7 @@
   --c-run: #2F6FEB;
   --c-trail: #1E9E63;
   --c-ride: #E0701A;
+  --c-swim: #D93025;
   --c-hike: #9A7B0A;
   --c-fitness: #D63384;
   --c-mind: #0E9AA7;
@@ -28,7 +29,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0C1117; --surface: #141B24; --surface-2: #1A232E; --fg: #E9EEF4; --muted: #93A1B1;
     --line: #27323F; --ink: #E9EEF4; --ink-fg: #0C1117; --focus: #7DA8FF; --danger: #FF8A7A; --ok: #5CD6A0;
-    --c-run: #6EA0FF; --c-trail: #3DD6A0; --c-ride: #FF9A4A; --c-hike: #D9B83A;
+    --c-run: #6EA0FF; --c-trail: #3DD6A0; --c-ride: #FF9A4A; --c-swim: #FF7B72; --c-hike: #D9B83A;
     --c-fitness: #F57AB6; --c-mind: #4FD1E0; --c-race: #A78BFA; --c-other: #94A3B8;
     color-scheme: dark;
   }
@@ -36,7 +37,7 @@
 :root[data-theme="dark"] {
   --bg: #0C1117; --surface: #141B24; --surface-2: #1A232E; --fg: #E9EEF4; --muted: #93A1B1;
   --line: #27323F; --ink: #E9EEF4; --ink-fg: #0C1117; --focus: #7DA8FF; --danger: #FF8A7A; --ok: #5CD6A0;
-  --c-run: #6EA0FF; --c-trail: #3DD6A0; --c-ride: #FF9A4A; --c-hike: #D9B83A;
+  --c-run: #6EA0FF; --c-trail: #3DD6A0; --c-ride: #FF9A4A; --c-swim: #FF7B72; --c-hike: #D9B83A;
   --c-fitness: #F57AB6; --c-mind: #4FD1E0; --c-race: #A78BFA; --c-other: #94A3B8;
   color-scheme: dark;
 }
