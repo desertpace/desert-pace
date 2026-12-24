@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desert Pace: Coachella Valley Movement Calendar</title>
+<meta name="description" content="Every run, ride, hike and workout across the Coachella Valley, posted by the clubs that host them.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111923'/%3E%3Crect x='6' y='21' width='4' height='5' fill='%232F6FEB'/%3E%3Crect x='11' y='16' width='4' height='10' fill='%231E9E63'/%3E%3Crect x='16' y='11' width='4' height='15' fill='%23E0701A'/%3E%3Crect x='21' y='6' width='4' height='20' fill='%23D63384'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="topbar">
+      <div class="authbar" id="authBar">
+        <span class="who" id="whoami" hidden></span>
+        <button class="linkbtn" id="signInBtn" type="button" hidden>Leader sign in</button>
+        <button class="linkbtn" id="signOutBtn" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+    <div class="head-row">
+      <div>
+        <p class="kicker">Coachella Valley</p>
+        <h1>Desert Pace</h1>
+        <p class="lede">Runs, rides, hikes and workouts across the valley, posted by the clubs that host them.</p>
+      </div>
+      <button class="btn primary" id="postBtn" type="button" hidden>Post an event</button>
+    </div>
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+  </header>
+
+  <div id="viewerNote" class="notice" role="status" hidden></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <div class="toolbar">
+    <div class="nav">
+      <button class="btn small" id="prevBtn" type="button" aria-label="Previous">&#8592;</button>
+      <button class="btn small" id="todayBtn" type="button">Today</button>
+      <button class="btn small" id="nextBtn" type="button" aria-label="Next">&#8594;</button>
+      <h2 class="period" id="period"></h2>
+    </div>
+    <div class="seg" role="group" aria-label="Calendar view">
+      <button type="button" id="tabWeek" aria-pressed="true">Week</button>
+      <button type="button" id="tabMonth" aria-pressed="false">Month</button>
+      <button type="button" id="tabMine" aria-pressed="false" hidden>My events</button>
+      <button type="button" id="tabLeaders" aria-pressed="false" hidden>Leaders</button>
+    </div>
+  </div>
+
+  <section class="filters" id="filters" aria-label="Filter events">
+    <div class="chips" id="typeChips"></div>
+    <div class="filter-row">
+      <input class="input" id="q" type="search" placeholder="Search events, clubs or places" aria-label="Search events, clubs or places" autocomplete="off">
+      <select class="select" id="cityF" aria-label="City"></select>
+      <select class="select" id="clubF" aria-label="Club"></select>
+      <button class="linkbtn" id="clearF" type="button" hidden>Clear filters</button>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <main id="content"></main>
+
+  <footer>
+    <p id="leaderNote">Lead a run club, ride, gym or hiking group? Ask the calendar owner to add you as a leader, then sign in above and post your own schedule.</p>
+    <p>Events are posted by the clubs that host them. Check with the host before you go.</p>
+  </footer>
+</div>
+
+<dialog id="detailDlg" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <form id="authForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="authTitle">Leader sign in</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="dlg-body" id="authBody">
+      <p id="authIntro" style="margin:0;color:var(--muted)">Enter the email address you were approved with. We will email you a sign-in link. No password needed.</p>
+      <div class="field"><label for="a-email">Email</label><input class="input" id="a-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+      <p class="err" id="a-err" role="alert" hidden></p>
+      <p class="done" id="a-done" role="status" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="googleBtn" hidden>Continue with Google</button>
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="submit" class="btn primary" id="a-send">Email me a sign-in link</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="formDlg" aria-labelledby="formTitle">
+  <form id="evForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="formTitle">Post an event</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <div class="field"><label for="f-title">Event name</label><input class="input" id="f-title" maxlength="80" autocomplete="off" placeholder="Saturday sunrise trail run"></div>
+      <div class="grid2">
+        <div class="field"><label for="f-club">Club or group</label><input class="input" id="f-club" maxlength="80" list="clubList" autocomplete="off" placeholder="Your club's name"><datalist id="clubList"></datalist></div>
+        <div class="field"><label for="f-type">Activity</label><select class="select" id="f-type"></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="f-date" id="f-date-label">Date</label><input class="input" id="f-date" type="date"></div>
+        <div class="field"><label for="f-start">Starts</label><input class="input" id="f-start" type="time"></div>
+        <div class="field"><label for="f-end">Ends <span class="hint">(optional)</span></label><input class="input" id="f-end" type="time"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="f-repeat">Repeats</label>
+          <select class="select" id="f-repeat">
+            <option value="none">Does not repeat</option>
+            <option value="weekly">Every week</option>
+            <option value="biweekly">Every other week</option>
+            <option value="monthly">Monthly, same weekday</option>
+          </select>
+        </div>
+        <div class="field" id="untilField" hidden><label for="f-until">Repeats until <span class="hint">(optional)</span></label><input class="input" id="f-until" type="date"></div>
+      </div>
+      <fieldset class="field" id="daysField" hidden>
+        <legend>On these days</legend>
+        <div class="days" id="days"></div>
+      </fieldset>
+      <div class="grid2">
+        <div class="field"><label for="f-city">City</label><select class="select" id="f-city"></select></div>
+        <div class="field"><label for="f-place">Meeting spot</label><input class="input" id="f-place" maxlength="120" autocomplete="off" placeholder="Trailhead, studio or address"></div>
+      </div>
+      <div class="field"><label for="f-notes">Details <span class="hint">(pace, distance, who is welcome)</span></label><textarea class="textarea" id="f-notes" rows="3" maxlength="500"></textarea></div>
+      <div class="field"><label for="f-url">Link <span class="hint">(optional, must start with https://)</span></label><input class="input" id="f-url" type="url" maxlength="300" autocomplete="off" placeholder="https://"></div>
+      <div class="field" id="skipField" hidden><label>Cancelled dates <span class="hint">(tap to bring one back)</span></label><div class="skipchips" id="skipChips"></div></div>
+      <p class="err" id="f-err" role="alert" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Post event</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
