@@ -1,5 +1,5 @@
 /* Layout concept: a race-bib feel. Big condensed numerals for days and start times,
-   a sunset ribbon under the masthead (the colors of the Desert Pace logo),
+   a ribbon under the masthead (the sun and dune colors of the Desert Pace logo),
    one row per occurrence with a colored edge for its activity. */
 :root {
   --bg: #EDF0F4;
@@ -189,7 +189,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
 footer p { margin: 0; max-width: 70ch; }
 footer a { color: var(--fg); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-footer a:hover { text-decoration-color: #FF9A4A; }
+footer a:hover { text-decoration-color: #A75526; }
 
 @media (max-width: 640px) {
   .day { grid-template-columns: 1fr; gap: 10px; padding: 14px 0; }
