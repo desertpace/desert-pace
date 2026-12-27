@@ -264,8 +264,8 @@ function matches(ev) {
 /* ---------- static UI built once ---------- */
 function buildStatic() {
   const ribbon = $('#ribbon');
-  // Sunset bands from the Desert Pace logo: sun gold, then the dunes.
-  ['#D9B83A', '#FF9A4A', '#FF7B72', '#F57AB6', '#A78BFA'].forEach(c => ribbon.append(h('span', { style: '--c:' + c })));
+  // Bands from the Desert Pace logo: the sun, then the dunes (slate, sage, terracotta, clay).
+  ['#CF8F2E', '#44484B', '#6E7764', '#A75526', '#7A3E1B'].forEach(c => ribbon.append(h('span', { style: '--c:' + c })));
   const chips = $('#typeChips');
   TYPES.forEach(t => chips.append(h('button', {
     class: 'chip', type: 'button', 'aria-pressed': 'false', text: t.label, style: '--c:var(--c-' + t.id + ')',
